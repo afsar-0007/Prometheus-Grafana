@@ -1,0 +1,28 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: afsar-crash-test
+  namespace: default
+  labels:
+    app: afsar-crash-test
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: afsar-crash-test
+
+  template:
+    metadata:
+      labels:
+        app: afsar-crash-test
+
+    spec:
+      containers:
+        - name: afsar-container
+          image: afsar/non-existent-image:v999
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
